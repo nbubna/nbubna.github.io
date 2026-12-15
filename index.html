@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nathan Bubna</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+  :root {
+    color-scheme: light dark;
+    --max: 52rem;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #1d4ed8;
+    --accent-hover: #1e40af;
+    --accent-bg: #eff6ff;
+    --accent-text: #1e40af;
+    --accent-border: #bfdbfe;
+    --teal: #0f766e;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --inline-code-bg: #eef2ff;
+    --inline-code-text: #1e3a8a;
+    --inline-code-border: #c7d2fe;
+    --shadow: 0 1px 3px rgb(15 23 42 / 0.06), 0 1px 2px rgb(15 23 42 / 0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --surface: #0f172a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-bg: #172554;
+      --accent-text: #93c5fd;
+      --accent-border: #1e40af;
+      --teal: #2dd4bf;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --inline-code-bg: #1e293b;
+      --inline-code-text: #93c5fd;
+      --inline-code-border: #334155;
+      --shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 0.18em; }
+  a:hover { color: var(--accent-hover); }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    border-top: 3px solid transparent;
+    border-image: linear-gradient(90deg, var(--accent), var(--teal)) 1 0 0 0;
+  }
+  .header-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    align-items: center;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-right: auto;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.015em;
+  }
+  .brand:hover { color: var(--accent); }
+  .brand img {
+    width: 1.5rem;
+    height: 1.5rem;
+    display: block;
+  }
+  .ext-links {
+    display: inline-flex;
+    gap: 0.4rem;
+  }
+  .ext-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    border: 1px solid var(--border-strong);
+    padding: 0.24rem 0.6rem;
+    border-radius: 6px;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  .ext-links a:hover {
+    color: var(--accent-text);
+    border-color: var(--accent-border);
+    background: var(--accent-bg);
+  }
+  main {
+    width: 100%;
+    max-width: var(--max);
+    margin: 2.5rem auto 3rem;
+    padding: 0 1.25rem;
+    flex: 1;
+  }
+  .intro {
+    margin-bottom: 2rem;
+  }
+  h1 {
+    margin: 0 0 0.4rem;
+    font-size: 1.85rem;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.35rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: border-color 120ms ease, transform 120ms ease;
+  }
+  .project-card:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-1px);
+  }
+  .project-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .project-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .project-title a {
+    text-decoration: none;
+    color: var(--text);
+  }
+  .project-title a:hover {
+    color: var(--accent);
+  }
+  .project-desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+    flex: 1;
+  }
+  .project-links {
+    display: flex;
+    gap: 0.85rem;
+    margin-top: 0.35rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+  .project-links a {
+    text-decoration: none;
+  }
+  .project-links a:hover {
+    text-decoration: underline;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--inline-code-bg);
+    color: var(--inline-code-text);
+    border: 1px solid var(--inline-code-border);
+    padding: 0.08em 0.35em;
+    border-radius: 5px;
+  }
+  footer {
+    max-width: var(--max);
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.25rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./">
+        <img src="favicon.svg" alt="" width="24" height="24">
+        <span>nbubna</span>
+      </a>
+      <div class="ext-links">
+        <a href="https://github.com/nbubna">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Nathan Bubna</h1>
+      <p class="subtitle">Open source JavaScript utilities.</p>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <ul class="projects">
+        <li class="project-card">
+          <div class="project-head">
+            <h3 class="project-title"><a href="https://github.com/nbubna/Case">Case</a></h3>
+          </div>
+          <p class="project-desc">Extensible string utility for converting, identifying, and flipping string case.</p>
+          <div class="project-links">
+            <a href="https://github.com/nbubna/Case">GitHub</a>
+            <a href="https://www.npmjs.com/package/case">npm</a>
+          </div>
+        </li>
+
+        <li class="project-card">
+          <div class="project-head">
+            <h3 class="project-title"><a href="https://nbubna.github.io/store/">store</a></h3>
+          </div>
+          <p class="project-desc">Better <code>localStorage</code> and <code>sessionStorage</code> with JSON support, namespaces, and extensions.</p>
+          <div class="project-links">
+            <a href="https://nbubna.github.io/store/">Docs</a>
+            <a href="https://github.com/nbubna/store">GitHub</a>
+            <a href="https://www.npmjs.com/package/store2">npm</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    &copy; Nathan Bubna
+  </footer>
+</body>
+</html>
